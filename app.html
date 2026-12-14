@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Консультації викладача</title>
+  <link rel="stylesheet" href="dist/tokens.css">
+  <style>
+    body { margin: 0; background: var(--color-background); color: var(--color-text);
+           font-family: var(--font-family); }
+    header { background: var(--color-brand); color: var(--color-on-brand);
+             padding: var(--space-4) var(--space-6); }
+    header h1 { margin: 0; font-size: var(--font-size-lg); }
+    main { max-width: 960px; margin: 0 auto; padding: var(--space-6);
+           display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  </style>
+</head>
+<body>
+  <header><h1>Консультації викладача</h1></header>
+  <main>
+    <ds-card>
+      <h3 slot="title">Понеділок, 10:00</h3>
+      <span slot="meta">Ауд. 315 · 30 хв</span>
+      <ds-badge>Вільно</ds-badge>
+      <ds-button slot="actions">Записатися</ds-button>
+    </ds-card>
+    <ds-card>
+      <h3 slot="title">Середа, 14:30</h3>
+      <span slot="meta">Онлайн · 20 хв</span>
+      <ds-badge tone="accent">1 місце</ds-badge>
+      <ds-button slot="actions">Записатися</ds-button>
+      <ds-button slot="actions" variant="secondary">Нагадати</ds-button>
+    </ds-card>
+    <ds-card>
+      <h3 slot="title">П'ятниця, 12:00</h3>
+      <span slot="meta">Ауд. 207 · 30 хв</span>
+      <ds-badge tone="accent">Мало місць</ds-badge>
+      <ds-button slot="actions" disabled>Записатися</ds-button>
+    </ds-card>
+  </main>
+  <script type="module" src="ui/components.js"></script>
+</body>
+</html>

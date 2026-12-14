@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бібліотека компонентів</title>
+  <link rel="stylesheet" href="dist/tokens.css">
+  <style>
+    body { margin: 0; background: var(--color-background); color: var(--color-text);
+           font-family: var(--font-family); padding: var(--space-6); }
+    h1 { margin-top: 0; }
+    h2 { margin-top: var(--space-6); font-size: var(--font-size-lg); }
+    .row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+    .swatch { background: var(--color-surface); border: 1px solid var(--color-border);
+              border-radius: var(--radius-sm); overflow: hidden; font-size: var(--font-size-sm); }
+    .swatch div { height: 48px; }
+    .swatch p { margin: var(--space-2); }
+    code { font-size: 12px; color: var(--color-text-muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+  </style>
+</head>
+<body>
+  <h1>Бібліотека компонентів</h1>
+  <p>Усе на цій сторінці береться з <code>tokens.json</code> і <code>ui/components.js</code>.</p>
+
+  <h2>Кольори (семантичні токени)</h2>
+  <div class="swatches" id="swatches"></div>
+
+  <h2>Кнопка</h2>
+  <div class="row">
+    <ds-button>Основна</ds-button>
+    <ds-button variant="secondary">Другорядна</ds-button>
+    <ds-button variant="danger">Небезпечна</ds-button>
+    <ds-button disabled>Вимкнена</ds-button>
+  </div>
+
+  <h2>Мітка</h2>
+  <div class="row">
+    <ds-badge>Вільно</ds-badge>
+    <ds-badge tone="accent">Мало місць</ds-badge>
+  </div>
+
+  <h2>Картка</h2>
+  <div class="cards">
+    <ds-card>
+      <h3 slot="title">Заголовок картки</h3>
+      <span slot="meta">Допоміжний текст</span>
+      <p>Основний вміст картки.</p>
+      <ds-button slot="actions">Дія</ds-button>
+      <ds-button slot="actions" variant="secondary">Інша дія</ds-button>
+    </ds-card>
+  </div>
+
+  <script type="module">
+    import "./ui/components.js";
+    import { tokens } from "./dist/tokens.js";
+    const box = document.getElementById("swatches");
+    for (const [name, value] of Object.entries(tokens)) {
+      if (!name.startsWith("color.") || /\.\d+$/.test(name)) continue;  // semantic colours only
+      const el = document.createElement("div");
+      el.className = "swatch";
+      el.innerHTML = `<div style="background:${value}"></div><p>${name.slice(6)}<br><code>${value}</code></p>`;
+      box.append(el);
+    }
+  </script>
+</body>
+</html>

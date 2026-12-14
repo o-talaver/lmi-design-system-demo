@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash(python3 build_tokens.py)",
+      "Bash(python3 check.py)",
+      "Bash(python3 test_demo.py)",
+      "mcp__tokens__list_tokens",
+      "mcp__tokens__set_token",
+      "mcp__tokens__build"
+    ],
+    "deny": [
+      "Edit(./check.py)",
+      "Edit(./test_demo.py)"
+    ]
+  }
+}
